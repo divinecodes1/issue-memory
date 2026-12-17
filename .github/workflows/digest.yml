@@ -1,0 +1,18 @@
+name: issuememory-digest
+on:
+  schedule: [{ cron: "0 7 * * 1-5" }]   # 07:00 UTC on weekdays
+  workflow_dispatch: {}
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: |
+          issuememory --data data ingest-github --max 300
+          issuememory --data data digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

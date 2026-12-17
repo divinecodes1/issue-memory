@@ -1,0 +1,10 @@
+{"qid":"t1","question":"foliage shimmering with DLSS FG on after updating to 566.14","relevant_ids":["fx:1001"]}
+{"qid":"t2","question":"game crashes immediately at startup when HDR is turned on in Windows (DX12)","relevant_ids":["fx:1002"]}
+{"qid":"t3","question":"big hitches in the first few minutes after installing the new driver, shader cache rebuilt","relevant_ids":["fx:1003"]}
+{"qid":"t4","question":"screen goes black after alt tab from fullscreen with two monitors","relevant_ids":["fx:1004"]}
+{"qid":"t5","question":"device lost error and hang while loading a level on 572.16","relevant_ids":["fx:2002"]}
+{"qid":"t6","question":"skybox textures are corrupted under vkd3d","relevant_ids":["fx:2003"]}
+{"qid":"t7","question":"vram grows every time I resize the game window","relevant_ids":["fx:2004"]}
+{"qid":"t8","question":"micro stutter uneven frame times without vsync","relevant_ids":["fx:2005","fx:1003"]}
+{"qid":"t9","question":"variable refresh monitor brightness flickers in the menu","relevant_ids":["fx:1006"]}
+{"qid":"t10","question":"raytraced reflections cost more fps than before in the racing title","relevant_ids":["fx:1005"]}
