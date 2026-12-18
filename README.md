@@ -4,7 +4,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-issue--memory.onrender.com-1f4fff)](https://issue-memory.onrender.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Live demo:** [issue-memory.onrender.com](https://issue-memory.onrender.com) (search UI) · [/docs](https://issue-memory.onrender.com/docs) (API). It runs on Render's free tier with the 600-issue demo corpus and the lightweight hashing embedder. It sleeps when idle, so the first request takes about a minute. Answer generation needs a Claude API key and is off.
+**Live demo:** [issue-memory.onrender.com](https://issue-memory.onrender.com) (search UI) · [/docs](https://issue-memory.onrender.com/docs) (API). It runs on Render's free tier with the 600-issue demo corpus and the lightweight hashing embedder. It sleeps when idle, so the first request takes about a minute. Answer generation needs a Claude or NVIDIA NIM API key and is off.
 
 Known-issue RAG for a GPU driver / game test lab. Given a failure report, it answers one question:
 *have we seen this before, and was it fixed?* It answers from NVIDIA driver release notes and from
@@ -82,6 +82,7 @@ ISSUEMEMORY_DATA=data uvicorn issuememory.app:app --port 8100   # http://localho
 - `GET /` is the search page with 👍/👎 per result.
 - `GET /api/search?q=` is what TriageAgent calls.
 - `POST /api/answer` returns a grounded structured answer.
+  It uses Claude by default. Set `ISSUEMEMORY_LLM=nim` to use an NVIDIA NIM endpoint instead: NVIDIA's hosted API with `NVIDIA_API_KEY`, or a self-hosted NIM with `NIM_BASE_URL=http://localhost:8000/v1`. `NIM_MODEL` defaults to `nvidia/llama-3.3-nemotron-super-49b-v1.5`. Both backends return the same `KnownIssueAnswer` schema and go through the same validators.
 - `POST /api/feedback` and `GET /api/stats` record and summarise votes.
 
 `issuememory digest` posts new and updated issues, newly fixed bugs, vote counts, **queries whose top-3

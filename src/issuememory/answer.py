@@ -1,4 +1,4 @@
-"""Grounded answer over retrieved known issues, as structured JSON.
+"""Grounded answer over retrieved known issues, as structured JSON (Claude or NVIDIA NIM).
 
 The answer may only cite issues that were in the retrieved context; `validate` enforces it and the
 eval harness reports the schema-validity rate (parsed + all validators pass).
@@ -57,7 +57,21 @@ def validate(ans: KnownIssueAnswer, hits: list[Hit]) -> list[str]:
     return problems
 
 
+def _user_prompt(question: str, hits: list[Hit]) -> str:
+    return f"New failure report:\n{question}\n\nCandidate known issues:\n{context_block(hits)}"
+
+
 def answer(question: str, hits: list[Hit], client=None) -> tuple[KnownIssueAnswer | None, list[str]]:
+    """Answer with Claude (default) or an NVIDIA NIM endpoint (ISSUEMEMORY_LLM=nim); both are validated."""
+    if os.getenv("ISSUEMEMORY_LLM", "claude").lower() == "nim":
+        from . import nim
+
+        try:
+            ans = nim.chat_structured(SYSTEM, _user_prompt(question, hits), KnownIssueAnswer, client=client)
+        except Exception as exc:  # noqa: BLE001
+            return None, [f"NIM call failed: {exc}"]
+        return ans, validate(ans, hits)
+
     import anthropic
 
     client = client or anthropic.Anthropic()
@@ -66,8 +80,7 @@ def answer(question: str, hits: list[Hit], client=None) -> tuple[KnownIssueAnswe
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
         output_config={"effort": "medium"},
         system=SYSTEM,
-        messages=[{"role": "user", "content": f"New failure report:\n{question}\n\nCandidate known issues:\n"
-                                              f"{context_block(hits)}"}],
+        messages=[{"role": "user", "content": _user_prompt(question, hits)}],
         output_format=KnownIssueAnswer)
     if resp.stop_reason == "refusal":
         return None, ["model declined"]
