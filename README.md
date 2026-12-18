@@ -1,5 +1,11 @@
 # IssueMemory
 
+[![CI](https://github.com/divinecodes1/issue-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/divinecodes1/issue-memory/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-issue--memory.onrender.com-1f4fff)](https://issue-memory.onrender.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Live demo:** [issue-memory.onrender.com](https://issue-memory.onrender.com) (search UI) · [/docs](https://issue-memory.onrender.com/docs) (API). It runs on Render's free tier with the 600-issue demo corpus and the lightweight hashing embedder. It sleeps when idle, so the first request takes about a minute. Answer generation needs a Claude API key and is off.
+
 Known-issue RAG for a GPU driver / game test lab. Given a failure report, it answers one question:
 *have we seen this before, and was it fixed?* It answers from NVIDIA driver release notes and from
 GitHub issues of projects like DXVK and vkd3d-proton. The core of the project is the
