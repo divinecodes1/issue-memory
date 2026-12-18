@@ -107,3 +107,7 @@ Fill this in from your own runs. The fixture corpus in `tests/fixtures` is **fic
 | citation precision | |
 | faithfulness | |
 | judge κ vs human labels (n = …) | |
+
+## Design decisions
+
+The key design decisions, with their context and trade-offs, are recorded as [architecture decision records](docs/adr/).
