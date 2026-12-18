@@ -57,6 +57,12 @@ def _hit_json(h, rank):
             "ranks": h.ranks}
 
 
+@app.get("/healthz")
+def healthz():
+    """Liveness check for the hosting platform. Loads the index so a cold start warms it up."""
+    return {"status": "ok", "issues": len(retriever().issues)}
+
+
 @app.get("/api/search")
 def search(q: str = Query(..., min_length=2), k: int = Query(10, ge=1, le=50)):
     return {"query": q, "results": [_hit_json(h, r) for r, h in enumerate(retriever().search(q, k=k), start=1)]}
